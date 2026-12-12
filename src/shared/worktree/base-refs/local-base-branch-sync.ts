@@ -1,3 +1,4 @@
+import { sliceAtCodeUnitLimit } from '../../text/surrogate-safe-text-slice'
 import { readGitCommandFailureStderr } from '../../git/commands/git-command-failure-text'
 import { retryOnGitLockContention } from '../../git/commands/git-lock-contention'
 import type { LocalBaseBranchGit } from './local-base-branch-fast-forward'
@@ -260,6 +261,6 @@ function failure(
   const stderr = readGitCommandFailureStderr(error)?.trim()
   const gitOutput = stderr || (error instanceof Error ? error.message : undefined)
   return gitOutput
-    ? { status: 'failed', reason, gitOutput: gitOutput.slice(0, 2000) }
+    ? { status: 'failed', reason, gitOutput: sliceAtCodeUnitLimit(gitOutput, 2000) }
     : { status: 'failed', reason }
 }
